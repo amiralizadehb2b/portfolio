@@ -193,6 +193,9 @@ const stats = [ // real, provable numbers only
 /* ============================================================
    You normally don't need to edit below this line.
    ============================================================ */
+const lang = document.documentElement.lang === "fa" ? "fa" : "en";
+const t = (s) => (lang === "fa" && FA[s]) || s;
+const faDigits = (s) => String(s).replace(/\d/g, (n) => "۰۱۲۳۴۵۶۷۸۹"[n]);
 const $ = (s) => document.querySelector(s);
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -213,7 +216,7 @@ const link = (text, href, className = "") => {
 
 const isHome = !!$("#home");
 document.querySelectorAll("[data-bind]").forEach((n) => (n.textContent = profile[n.dataset.bind]));
-$("#year").textContent = new Date().getFullYear();
+$("#year").textContent = lang === "fa" ? new Intl.DateTimeFormat("fa-IR", { year: "numeric" }).format(new Date()) : new Date().getFullYear();
 const pageOf = (s) => "service-" + s.slug + ".html";
 
 if (isHome) {
@@ -228,7 +231,7 @@ if (profile.resume) actions.append(el("a", { textContent: "Download CV", href: p
 const initials = profile.name.split(" ").map((w) => w[0]).join("");
 $("#record").append(
   profile.profileImage
-    ? el("img", { src: profile.profileImage, alt: "Portrait of " + profile.name, className: "portrait" })
+    ? el("img", { src: profile.profileImage, alt: lang === "fa" ? "عکس " + t(profile.name) : "Portrait of " + profile.name, className: "portrait" })
     : el("div", { className: "monogram", textContent: initials, ariaHidden: "true" }),
   el("p", { className: "caption", textContent: profile.location })
 );
@@ -237,7 +240,7 @@ show("skills", skills).forEach((g) => $("#skillsList").append(el("div", { classN
 
 show("projects", projects).forEach((p, i) => {
   const cover = p.image
-    ? el("img", { src: p.image, alt: p.title, loading: "lazy", className: "cover" })
+    ? el("img", { src: p.image, alt: t(p.title), loading: "lazy", className: "cover" })
     : el("div", { className: "cover", ariaHidden: "true", textContent: String(i + 1).padStart(2, "0") });
   $("#projectList").append(el("article", { className: "card project" },
     cover,
@@ -245,7 +248,7 @@ show("projects", projects).forEach((p, i) => {
       el("p", { className: "meta" }, el("span", { textContent: p.type }), p.status && el("span", { className: "badge", textContent: p.status })),
       el("h3", { textContent: p.title }),
       el("p", { textContent: p.description }),
-      p.role && el("p", { textContent: "Role: " + p.role }),
+      p.role && el("p", { textContent: (lang === "fa" ? "نقش: " : "Role: ") + t(p.role) }),
       p.deliverables?.length ? el("h4", { textContent: "Planned deliverable" }) : null,
       tags(p.deliverables), tags(p.technologies),
       el("p", { className: "links" }, p.link && link("View project", p.link), p.github && link("GitHub", p.github))
@@ -255,7 +258,7 @@ show("projects", projects).forEach((p, i) => {
 
 const timeline = (id, listId, data) => show(id, data).forEach((x) => $(listId).append(el("li", {},
   el("h3", { textContent: x.title }),
-  el("p", { textContent: [x.detail, x.period].filter(Boolean).join(" · ") }),
+  el("p", { textContent: [x.detail, x.period].filter(Boolean).map(t).join(" · ") }),
   x.points?.length && el("ul", {}, ...x.points.map((t) => el("li", { textContent: t })))
 )));
 timeline("experience", "#experienceList", experiences);
@@ -278,7 +281,7 @@ if (current) {
   $("#sSteps").append(...current.steps.map((t) => el("li", { textContent: t })));
   $("#sWork").append(...current.work.map((t) => el("p", { textContent: t })));
   if (current.result) $("#sResult").append(el("div", { className: "card result" }, el("strong", { textContent: "200%" }), el("p", { textContent: current.result })));
-  $("#form [name=subject]").value = current.title + " enquiry";
+  $("#form [name=subject]").value = lang === "fa" ? "درخواست " + t(current.title) : current.title + " enquiry";
   $("#sOthers").append(...services.filter((s) => s !== current).map((s) => link(s.title, pageOf(s), "btn")));
 }
 
@@ -311,7 +314,7 @@ const burger = $("#burger");
 function setMenu(open) {
   menu.classList.toggle("open", open);
   burger.setAttribute("aria-expanded", open);
-  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  burger.setAttribute("aria-label", t(open ? "Close menu" : "Open menu"));
 }
 burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
@@ -330,7 +333,44 @@ $("#form")?.addEventListener("submit", (e) => {
   const d = new FormData(e.target);
   const body = `${d.get("message")}\n\n${d.get("name")}\n${d.get("email")}`;
   location.href = `mailto:${profile.email}?subject=${encodeURIComponent(d.get("subject"))}&body=${encodeURIComponent(body)}`;
-  $("#formNote").textContent = "Your email app should open with a draft. It is not sent until you press send. If nothing opens, email " + profile.email + " directly.";
+  $("#formNote").textContent = t("Your email app should open with a draft. It is not sent until you press send. If nothing opens, use this address:") + " " + profile.email;
+});
+
+// Language: keep the choice on links between pages
+document.querySelectorAll('a[href*=".html"]').forEach((a) => {
+  if (lang !== "fa" || /^https?:/.test(a.getAttribute("href"))) return;
+  const [page, hash] = a.getAttribute("href").split("#");
+  a.setAttribute("href", page + "?lang=fa" + (hash ? "#" + hash : ""));
+});
+
+// Language: replace every English text with its Persian version
+if (lang === "fa") {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest("script, style, noscript")) continue;
+    const key = node.textContent.replace(/\s+/g, " ").trim();
+    if (!key) continue;
+    if (FA[key]) node.textContent = node.textContent.replace(node.textContent.trim(), FA[key]);
+    else if (!/[a-z]/i.test(key)) node.textContent = faDigits(node.textContent);
+  }
+  document.querySelectorAll("[aria-label]").forEach((n) => n.setAttribute("aria-label", t(n.getAttribute("aria-label"))));
+  document.title = document.title.split(" | ").map(t).join(" | ");
+  const description = current ? current.detail : profile.intro;
+  $('meta[name="description"]').content = t(description);
+}
+document.querySelectorAll('a[href^="mailto:"], input[type="email"]').forEach((n) => (n.dir = "ltr"));
+
+const langButton = $("#lang");
+langButton.textContent = lang === "fa" ? "EN" : "فا";
+langButton.lang = lang === "fa" ? "en" : "fa";
+langButton.setAttribute("aria-label", lang === "fa" ? "Switch to English" : "تغییر زبان به فارسی");
+langButton.addEventListener("click", () => {
+  const next = lang === "fa" ? "en" : "fa";
+  try { localStorage.setItem("lang", next); } catch (e) {}
+  const url = new URL(location.href);
+  url.searchParams.set("lang", next);
+  location.replace(url);
 });
 
 // Effects (switched off for people who prefer reduced motion)
@@ -347,12 +387,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   onScroll();
 
   const countUp = (node) => {
-    const m = node.textContent.match(/^(\d+)(%.*)$/);
+    const m = node.textContent.replace(/[۰-۹]/g, (c) => "۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace("٪", "%").match(/^(\d+)(%)$/);
     if (!m) return;
     const start = performance.now();
     const tick = (now) => {
       const p = Math.min((now - start) / 1400, 1);
-      node.textContent = Math.round(m[1] * (1 - Math.pow(1 - p, 3))) + m[2];
+      const value = Math.round(m[1] * (1 - Math.pow(1 - p, 3))) + "%";
+      node.textContent = lang === "fa" ? faDigits(value).replace("%", "٪") : value;
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

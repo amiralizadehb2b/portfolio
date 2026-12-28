@@ -27,11 +27,11 @@ a:hover{text-decoration:underline}
 ul,ol{list-style:none}
 img{max-width:100%}
 .wrap{width:min(1100px,100% - 40px);margin-inline:auto}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:var(--surface);padding:8px 12px}
+.skip{position:absolute;top:-999px;inset-inline-start:12px}.skip:focus{top:12px;z-index:20;background:var(--surface);padding:8px 12px}
 .nav{position:sticky;top:0;z-index:10;border-bottom:1px solid transparent;transition:.25s}
 .nav.scrolled{background:color-mix(in srgb,var(--background) 76%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--border)}
 .nav-row{display:flex;align-items:center;gap:20px;min-height:70px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text-primary);margin-right:auto}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text-primary);margin-inline-end:auto}
 .brand span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--gradient-primary);color:#fff;font-weight:800;font-size:13px}
 #menu{display:flex;gap:4px}
 #menu a{display:block;padding:8px 12px;border-radius:9px;color:var(--text-secondary);font-size:14px}
@@ -78,7 +78,7 @@ h4{font-size:.9rem;margin:18px 0 8px}
 .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:12px}
 .badge{border:1px solid var(--accent-cyan);color:var(--accent-cyan);border-radius:99px;padding:0 11px;font-weight:700}
 .links{display:flex;gap:16px}
-.timeline>li{border-left:2px solid var(--accent-primary);padding-left:20px;margin-bottom:22px}
+.timeline>li{border-inline-start:2px solid var(--accent-primary);padding-inline-start:20px;margin-bottom:22px}
 .timeline p{color:var(--text-secondary)}
 .contact-list{margin-top:24px}
 .contact-list li{margin-bottom:14px}
@@ -133,7 +133,7 @@ h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
 .caption{margin-top:32px;text-transform:uppercase;letter-spacing:.3em;font-size:11px;color:var(--text-secondary)}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);padding-block:0;border-block:1px solid var(--border)}
 .pillars>div{padding:36px 28px}
-.pillars>div+div{border-left:1px solid var(--border)}
+.pillars>div+div{border-inline-start:1px solid var(--border)}
 .pillars span{font:italic 15px var(--serif);color:var(--accent-primary)}
 .pillars h2{font-size:1.35rem;margin:8px 0}
 .pillars p{font-size:14px;color:var(--text-secondary)}
@@ -158,7 +158,7 @@ input,textarea{border-radius:2px}
 #statsList .card{text-align:center}
 #statsList h3{font-size:clamp(2rem,4vw,3rem);color:var(--accent-primary);line-height:1.2}
 #statsList p{font-size:14px;color:var(--text-secondary)}
-.timeline ul{list-style:disc;padding-left:18px;margin-top:10px}
+.timeline ul{list-style:disc;padding-inline-start:18px;margin-top:10px}
 
 /* ---- mobile polish ---- */
 @media(max-width:860px){
@@ -213,7 +213,7 @@ input,textarea{border-radius:2px}
 /* ---- dropdown ---- */
 .has-drop{position:relative}
 .has-drop i{font-style:normal;font-size:10px}
-.drop{position:absolute;top:100%;left:0;min-width:260px;padding:8px;background:var(--surface);border:1px solid var(--border);border-top-color:var(--accent-primary);box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+.drop{position:absolute;top:100%;inset-inline-start:0;min-width:260px;padding:8px;background:var(--surface);border:1px solid var(--border);border-top-color:var(--accent-primary);box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
 .has-drop:hover .drop,.has-drop:focus-within .drop{opacity:1;visibility:visible;transform:none}
 
 /* ---- effects ---- */
@@ -249,10 +249,34 @@ input:focus,textarea:focus{border-color:var(--accent-primary);box-shadow:0 0 0 4
   #menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow);max-height:calc(100vh - 72px);overflow:auto}
   #menu.open{display:flex}
   #menu a{padding:12px}
-  .drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-left:1px solid var(--accent-primary);margin-left:14px;background:transparent;min-width:0}
+  .drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-inline-start:1px solid var(--accent-primary);margin-inline-start:14px;background:transparent;min-width:0}
   .drop a{padding:8px 12px!important}
 }
 @media(max-width:860px){
   .services{grid-template-columns:minmax(0,1fr);text-align:center}
   .page-hero{padding-block:48px 36px}
+}
+
+/* ---- فارسی ---- */
+@font-face{font-family:"Vazirmatn";src:url("assets/fonts/Vazirmatn.woff2") format("woff2");font-weight:100 900;font-display:swap}
+.lang-btn{font-size:14px;font-weight:700}
+:root[lang=fa]{--serif:"Vazirmatn",Tahoma,sans-serif}
+:root[lang=fa] body,:root[lang=fa] input,:root[lang=fa] textarea,:root[lang=fa] button,:root[lang=fa] .btn{font-family:"Vazirmatn",system-ui,Tahoma,sans-serif}
+:root[lang=fa] *{letter-spacing:0!important;font-style:normal!important}
+:root[lang=fa] body{line-height:2}
+:root[lang=fa] h1{font-weight:800;line-height:1.35;font-size:clamp(2.3rem,5.4vw,4.2rem)}
+:root[lang=fa] h2,:root[lang=fa] h3{font-weight:700;line-height:1.6}
+:root[lang=fa] .page-hero h1{font-size:clamp(2rem,5vw,3.6rem)}
+:root[lang=fa] .status{font-size:13px}
+:root[lang=fa] .prose p{font-size:1.15rem;line-height:2.2}
+:root[lang=fa] .steps li::before{content:"۰" counter(s,persian)}
+:root[lang=fa] .progress{transform-origin:right}
+:root[lang=fa] .service:hover span{transform:translateX(-6px)}
+@media(max-width:420px){
+  .nav-row{gap:10px}
+  .nav-actions{gap:6px}
+  .icon-btn{width:40px;height:40px}
+  .brand{min-width:0;gap:8px}
+  .brand span{flex:none}
+  .brand b{font-size:12px;line-height:1.35;min-width:0}
 }

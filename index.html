@@ -20,7 +20,10 @@
 <script>
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
 if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.documentElement.dataset.theme=t;document.documentElement.classList.add('js')})();
+document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');
+var l=new URLSearchParams(location.search).get('lang');
+try{if(l==='fa'||l==='en')localStorage.setItem('lang',l);else l=localStorage.getItem('lang')}catch(e){}
+if(l==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl'}})();
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -31,6 +34,7 @@ document.documentElement.dataset.theme=t;document.documentElement.classList.add(
     <a class="brand" href="#home"><span aria-hidden="true">AA</span><b>Amirmohammad Alizadeh</b></a>
     <nav aria-label="Main"><ul id="menu"></ul></nav>
     <div class="nav-actions">
+      <button class="icon-btn lang-btn" id="lang" type="button">فا</button>
       <button class="icon-btn" id="theme" type="button" aria-label="Switch color theme">◐</button>
       <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
     </div>
@@ -79,6 +83,7 @@ document.documentElement.dataset.theme=t;document.documentElement.classList.add(
 <noscript><p class="wrap">Please enable JavaScript, or email amiralizadehb2b@gmail.com.</p></noscript>
 
 <footer class="wrap"><p><b data-bind="name"></b><br><span data-bind="title"></span></p><p>© <span id="year"></span> <span data-bind="name"></span></p><div id="footerLinks"></div></footer>
+<script src="lang-fa.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
