@@ -56,7 +56,134 @@ const experiences = [
   ] }
 ]; // { title: "Job title", detail: "Company", period: "2027 – Present", points: ["..."] }
 const teaching = [];    // { title: "Course", detail: "Short description" }
-const services = [];    // { title: "Service", detail: "Short description" }
+const services = [
+  {
+    "slug": "market-research",
+    "title": "B2B Market Research",
+    "detail": "Know the market before you spend on it.",
+    "what": "A structured look at a market: who buys, who sells, which segments show demand and which sources support each finding.",
+    "why": [
+      "Decide with verifiable information instead of guesses.",
+      "Focus budget and time on the segments most likely to respond.",
+      "Receive findings with sources you can check yourself."
+    ],
+    "steps": [
+      "Define the product and the question",
+      "Study the market and its players",
+      "Record sources",
+      "Summarise and recommend"
+    ],
+    "work": [
+      "Over a one-year engagement with several rice brands (names confidential), I identified domestic and international markets with demand for their product."
+    ],
+    "result": "The brands' profit grew by 200% during the engagement as a whole."
+  },
+  {
+    "slug": "buyer-research",
+    "title": "Buyer & Distributor Research",
+    "detail": "Find the companies worth contacting.",
+    "what": "Identifying potential buyers, importers and distributors and explaining why each one fits your product.",
+    "why": [
+      "Start outreach with a focused list, not a random one.",
+      "See the reason for fit and the source for every company.",
+      "Save your sales team the search time."
+    ],
+    "steps": [
+      "Describe the ideal customer",
+      "Search for matching companies",
+      "Verify information",
+      "Deliver a prioritised list"
+    ],
+    "work": [
+      "Current practice project (in progress): identifying 30 potential distributors or buyers in one industry and country."
+    ],
+    "result": ""
+  },
+  {
+    "slug": "market-expansion",
+    "title": "Market Expansion",
+    "detail": "Look for demand at home and abroad.",
+    "what": "Searching for new domestic and international markets where there is demand for your product.",
+    "why": [
+      "Reduce dependence on a single market.",
+      "Compare opportunities before entering them.",
+      "Get a clear next step for each promising market."
+    ],
+    "steps": [
+      "Review where you sell today",
+      "Shortlist new markets",
+      "Check demand",
+      "Plan the approach"
+    ],
+    "work": [
+      "Over a one-year engagement with several rice brands (names confidential), I found markets for their product inside and outside the country."
+    ],
+    "result": "The brands' profit grew by 200% during the engagement as a whole."
+  },
+  {
+    "slug": "customer-growth",
+    "title": "Customer Base Growth",
+    "detail": "Widen the circle of people who buy from you.",
+    "what": "Work aimed at bringing new customers to a brand, beyond the ones it already serves.",
+    "why": [
+      "New customers lower the risk of relying on a few accounts.",
+      "Understand which new groups are a realistic fit.",
+      "Build growth on research rather than chance."
+    ],
+    "steps": [
+      "Understand current customers",
+      "Identify new segments",
+      "Choose how to reach them",
+      "Follow up and review"
+    ],
+    "work": [
+      "Over a one-year engagement with several rice brands (names confidential), I expanded their customer base."
+    ],
+    "result": "The brands' profit grew by 200% during the engagement as a whole."
+  },
+  {
+    "slug": "digital-marketing",
+    "title": "Digital Marketing",
+    "detail": "Put your brand in front of the right audience.",
+    "what": "Using online channels to make a brand visible to the people it wants as customers and to start conversations with them.",
+    "why": [
+      "Buyers often look online before they make contact.",
+      "A clear message helps the right audience recognise your offer.",
+      "Online activity can be reviewed and adjusted."
+    ],
+    "steps": [
+      "Set the goal and audience",
+      "Shape the message",
+      "Choose channels",
+      "Review and improve"
+    ],
+    "work": [
+      "Over a one-year engagement with several rice brands (names confidential), I did marketing work for them as part of growing their markets."
+    ],
+    "result": "The brands' profit grew by 200% during the engagement as a whole."
+  },
+  {
+    "slug": "sales-preparation",
+    "title": "Sales Preparation",
+    "detail": "Be ready before the first message.",
+    "what": "Preparing outreach: an ideal customer profile, prioritised target companies, personalised messages and a simple follow-up plan.",
+    "why": [
+      "Your team knows whom to contact first and why.",
+      "Personalised messages are more relevant than mass ones.",
+      "A follow-up plan keeps opportunities from being forgotten."
+    ],
+    "steps": [
+      "Define the ideal customer",
+      "Prioritise accounts",
+      "Draft messages",
+      "Plan follow-up in a CRM"
+    ],
+    "work": [
+      "Current practice project (in progress): an ideal customer profile, 20 target companies, sample messages and a simple CRM follow-up."
+    ],
+    "result": ""
+  }
+];
 const stats = [ // real, provable numbers only
   { title: "200%", detail: "Profit growth of the rice brands during the engagement" },
   { title: "1 Year", detail: "Working with rice brands on market development" },
@@ -84,8 +211,12 @@ const link = (text, href, className = "") => {
   return a;
 };
 
+const isHome = !!$("#home");
 document.querySelectorAll("[data-bind]").forEach((n) => (n.textContent = profile[n.dataset.bind]));
 $("#year").textContent = new Date().getFullYear();
+const pageOf = (s) => "service-" + s.slug + ".html";
+
+if (isHome) {
 $("#aboutText").append(...profile.about.map((p) => el("p", { textContent: p })));
 
 const actions = $("#heroActions");
@@ -129,24 +260,52 @@ const timeline = (id, listId, data) => show(id, data).forEach((x) => $(listId).a
 )));
 timeline("experience", "#experienceList", experiences);
 timeline("education", "#educationList", education);
-[["teaching", "#teachingList", teaching], ["services", "#serviceList", services], ["stats", "#statsList", stats]].forEach(([id, target, data]) =>
+[["teaching", "#teachingList", teaching], ["stats", "#statsList", stats]].forEach(([id, target, data]) =>
   show(id, data).forEach((x) => $(target).append(el("div", { className: "card" }, el("h3", { textContent: x.title }), el("p", { textContent: x.detail }))))
 );
+show("services", services).forEach((s) => $("#serviceList").append(
+  el("a", { className: "card service", href: pageOf(s) }, el("h3", { textContent: s.title }), el("p", { textContent: s.detail }), el("span", { textContent: "Explore →" }))
+));
+
+}
+
+const current = services.find((s) => s.slug === document.body.dataset.service);
+if (current) {
+  $("#sTitle").textContent = current.title;
+  $("#sLead").textContent = current.detail;
+  $("#sWhat").textContent = current.what;
+  $("#sWhy").append(...current.why.map((t) => el("li", { className: "card", textContent: t })));
+  $("#sSteps").append(...current.steps.map((t) => el("li", { textContent: t })));
+  $("#sWork").append(...current.work.map((t) => el("p", { textContent: t })));
+  if (current.result) $("#sResult").append(el("div", { className: "card result" }, el("strong", { textContent: "200%" }), el("p", { textContent: current.result })));
+  $("#form [name=subject]").value = current.title + " enquiry";
+  $("#sOthers").append(...services.filter((s) => s !== current).map((s) => link(s.title, pageOf(s), "btn")));
+}
 
 const socials = Object.entries(socialLinks).filter(([, url]) => url);
 if (profile.website) socials.push(["Website", profile.website]);
 const item = (label, node) => el("li", {}, el("span", { textContent: label }), node);
-$("#contactList").append(
+$("#contactList")?.append(
   item("Email", link(profile.email, "mailto:" + profile.email)),
   item("Location", el("b", { textContent: profile.location })),
   ...socials.map(([name, url]) => item(name, link(url.replace(/^https?:\/\//, ""), url)))
 );
 $("#footerLinks").append(link("Email", "mailto:" + profile.email), ...socials.map(([name, url]) => link(name, url)));
 
-// Menu: only sections that exist
+// Menu with Services dropdown
 const menu = $("#menu");
-[["home", "Home"], ["about", "About"], ["skills", "Skills"], ["experience", "Experience"], ["projects", "Projects"], ["teaching", "Teaching"], ["services", "Services"], ["contact", "Contact"]]
-  .forEach(([id, label]) => { if (!document.getElementById(id).hidden) menu.append(el("li", {}, link(label, "#" + id))); });
+const base = isHome ? "" : "index.html";
+[["home", "Home", true], ["about", "About", true], ["services", "Services", services.length], ["skills", "Skills", skills.length], ["experience", "Experience", experiences.length], ["projects", "Projects", projects.length], ["teaching", "Teaching", teaching.length], ["contact", "Contact", true]]
+  .forEach(([id, label, visible]) => {
+    if (!visible) return;
+    const li = el("li", {}, link(label, base + "#" + id));
+    if (id === "services") {
+      li.className = "has-drop";
+      li.firstChild.append(el("i", { textContent: " ▾", ariaHidden: "true" }));
+      li.append(el("ul", { className: "drop" }, ...services.map((s) => el("li", {}, link(s.title, pageOf(s))))));
+    }
+    menu.append(li);
+  });
 
 const burger = $("#burger");
 function setMenu(open) {
@@ -166,7 +325,7 @@ $("#theme").addEventListener("click", () => {
 
 addEventListener("scroll", () => $("#nav").classList.toggle("scrolled", scrollY > 8), { passive: true });
 
-$("#form").addEventListener("submit", (e) => {
+$("#form")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const d = new FormData(e.target);
   const body = `${d.get("message")}\n\n${d.get("name")}\n${d.get("email")}`;
@@ -174,9 +333,58 @@ $("#form").addEventListener("submit", (e) => {
   $("#formNote").textContent = "Your email app should open with a draft. It is not sent until you press send. If nothing opens, email " + profile.email + " directly.";
 });
 
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: 0.08 });
-  document.querySelectorAll("main > section:not(#home)").forEach((s) => { s.classList.add("reveal"); io.observe(s); });
+// Effects (switched off for people who prefer reduced motion)
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const bar = el("div", { className: "progress", ariaHidden: "true" });
+  document.body.append(bar);
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    const photo = document.querySelector(".portrait, .monogram");
+    if (photo && scrollY < innerHeight) photo.style.transform = `translateY(${scrollY * 0.05}px)`;
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const countUp = (node) => {
+    const m = node.textContent.match(/^(\d+)(%.*)$/);
+    if (!m) return;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / 1400, 1);
+      node.textContent = Math.round(m[1] * (1 - Math.pow(1 - p, 3))) + m[2];
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add("in");
+      e.target.querySelectorAll("#statsList h3, .result strong").forEach(countUp);
+      // once shown, drop the reveal classes so hover effects stay snappy
+      setTimeout(() => e.target.classList.remove("reveal", "in"), 1300);
+    }), { threshold: 0.05 });
+    document.querySelectorAll("main h2, .pillars > div, .card, .timeline > li, .prose p, .steps li, .contact-list li").forEach((n) => {
+      n.style.setProperty("--delay", ([...n.parentElement.children].indexOf(n) % 4) * 0.1 + "s");
+      n.classList.add("reveal");
+      io.observe(n);
+    });
+  }
+
+  if (matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".card:not(form), .pillars > div").forEach((card) => {
+      card.classList.add("glow");
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty("--x", x + "px");
+        card.style.setProperty("--y", y + "px");
+        card.style.transform = `perspective(900px) rotateX(${(0.5 - y / r.height) * 4}deg) rotateY(${(x / r.width - 0.5) * 4}deg) translateY(-4px)`;
+      });
+      card.addEventListener("pointerleave", () => (card.style.transform = ""));
+    });
+  }
 }

@@ -191,3 +191,68 @@ input,textarea{border-radius:2px}
   .hero>div:first-child{animation-delay:.15s}
   @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 }
+
+/* ---- services ---- */
+.services{margin-top:32px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.service{display:block;color:var(--text-primary)}
+.service:hover{text-decoration:none;border-color:var(--accent-primary)}
+.service p{color:var(--text-secondary);font-size:14px}
+.service span{display:inline-block;margin-top:16px;color:var(--accent-primary);transition:transform .25s}
+.service:hover span{transform:translateX(6px)}
+.page-hero{text-align:center;padding-block:90px 60px}
+.page-hero .status a{color:inherit}
+.page-hero .status{justify-content:center}
+.page-hero h1{font-size:clamp(2.3rem,6vw,4.4rem)}
+.page-hero .actions{justify-content:center}
+.steps{counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:flex;gap:18px;align-items:baseline;border-bottom:1px solid var(--border);padding-bottom:14px}
+.steps li::before{content:"0" counter(s);font:italic 1.5rem var(--serif);color:var(--accent-primary)}
+.result{margin-top:12px;text-align:center}
+.result strong{display:block;font:400 4rem/1.1 var(--serif);color:var(--accent-primary)}
+
+/* ---- dropdown ---- */
+.has-drop{position:relative}
+.has-drop i{font-style:normal;font-size:10px}
+.drop{position:absolute;top:100%;left:0;min-width:260px;padding:8px;background:var(--surface);border:1px solid var(--border);border-top-color:var(--accent-primary);box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+.has-drop:hover .drop,.has-drop:focus-within .drop{opacity:1;visibility:visible;transform:none}
+
+/* ---- effects ---- */
+.progress{position:fixed;inset:0 0 auto;height:2px;background:var(--gradient-primary);transform-origin:left;transform:scaleX(0);z-index:30}
+.reveal{opacity:0;translate:0 28px;transition:opacity .8s ease var(--delay),translate .8s ease var(--delay)!important}
+.reveal.in{opacity:1;translate:0 0}
+.glow{position:relative;transition:transform .2s ease,border-color .2s}
+.glow::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),var(--glow),transparent 70%)}
+.glow:hover::after{opacity:1}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.btn:hover::after{left:130%;transition:left .7s ease}
+.btn:active{transform:scale(.97)}
+#menu>li>a{position:relative}
+#menu>li>a::before{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:1px;background:var(--accent-primary);transform:scaleX(0);transition:transform .3s}
+#menu>li>a:hover::before,#menu>li>a:focus-visible::before{transform:scaleX(1)}
+.tags li{transition:transform .2s,border-color .2s}
+.tags li:hover{transform:translateY(-3px);border-color:var(--accent-primary)}
+.brand span{transition:rotate .5s}
+.brand:hover span{rotate:360deg}
+input,textarea{transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{border-color:var(--accent-primary);box-shadow:0 0 0 4px var(--glow)}
+@media(prefers-reduced-motion:no-preference){
+  main{animation:pageIn .6s ease}
+  @keyframes pageIn{from{opacity:0}to{opacity:1}}
+  .monogram,.portrait{animation:halo 1.6s ease .4s both}
+  @keyframes halo{from{outline-offset:0;outline-color:var(--accent-primary)}to{outline-offset:14px}}
+}
+
+/* ---- menu on narrower screens ---- */
+@media(max-width:1040px){
+  .burger{display:block}
+  #menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow);max-height:calc(100vh - 72px);overflow:auto}
+  #menu.open{display:flex}
+  #menu a{padding:12px}
+  .drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-left:1px solid var(--accent-primary);margin-left:14px;background:transparent;min-width:0}
+  .drop a{padding:8px 12px!important}
+}
+@media(max-width:860px){
+  .services{grid-template-columns:minmax(0,1fr);text-align:center}
+  .page-hero{padding-block:48px 36px}
+}
