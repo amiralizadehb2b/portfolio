@@ -78,7 +78,7 @@ h4{font-size:.9rem;margin:18px 0 8px}
 .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:12px}
 .badge{border:1px solid var(--accent-cyan);color:var(--accent-cyan);border-radius:99px;padding:0 11px;font-weight:700}
 .links{display:flex;gap:16px}
-.timeline li{border-left:2px solid var(--accent-primary);padding-left:20px;margin-bottom:22px}
+.timeline>li{border-left:2px solid var(--accent-primary);padding-left:20px;margin-bottom:22px}
 .timeline p{color:var(--text-secondary)}
 .contact-list{margin-top:24px}
 .contact-list li{margin-bottom:14px}
@@ -145,7 +145,7 @@ h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
 .project:nth-child(n) .cover{background:radial-gradient(circle at 85% 10%,rgba(217,183,122,.35),transparent 55%),linear-gradient(135deg,#0c111f,#1b2440);color:#d9b77a;font-family:var(--serif);font-weight:400;font-style:italic;border-bottom:1px solid var(--accent-primary)}
 .badge{border-radius:2px;font-weight:500}
 input,textarea{border-radius:2px}
-.timeline li{border-left-width:1px}
+.timeline>li{border-left-width:1px}
 .timeline h3{font-size:1.5rem}
 @media(max-width:860px){
   .pillars{grid-template-columns:1fr}
@@ -159,3 +159,35 @@ input,textarea{border-radius:2px}
 #statsList h3{font-size:clamp(2rem,4vw,3rem);color:var(--accent-primary);line-height:1.2}
 #statsList p{font-size:14px;color:var(--text-secondary)}
 .timeline ul{list-style:disc;padding-left:18px;margin-top:10px}
+
+/* ---- mobile polish ---- */
+@media(max-width:860px){
+  .hero{text-align:center;gap:26px;padding-block:28px 48px}
+  .hero .emblem{order:-1;width:min(68%,270px);margin-block:14px 0}
+  .emblem .caption{display:none}
+  .status{font-size:10px;letter-spacing:.14em;justify-content:center}
+  .status i{display:none}
+  .intro{margin-inline:auto}
+  h1{margin:14px 0 10px}
+  .actions{justify-content:center;gap:10px}
+  .actions .btn{flex:1 1 calc(50% - 10px);padding:0 12px}
+  .actions .btn.primary{flex-basis:100%}
+  .pillars{text-align:center;gap:14px;border:0}
+  .pillars>div,.pillars>div+div{border:1px solid var(--border);border-radius:4px;background:radial-gradient(circle at 50% 0,var(--glow),transparent 70%),var(--surface);padding:24px 20px}
+  #stats{padding-block:36px}
+  #statsList{grid-template-columns:1fr 1fr;gap:12px}
+  #statsList .card{padding:20px 12px;background:radial-gradient(circle at 50% 0,var(--glow),transparent 75%),var(--surface)}
+  #statsList .card:first-child{grid-column:1/-1;border-color:var(--accent-primary)}
+  #statsList .card:first-child h3{font-size:4rem}
+  #statsList h3{font-size:1.6rem}
+  h2{text-align:center}
+  h2::after{content:"";display:block;width:44px;height:1px;background:var(--accent-primary);margin:12px auto 0}
+  .pillars h2::after{display:none}
+  .prose{text-align:center}
+  .prose p{font-size:1.15rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero>*{animation:rise .8s ease both}
+  .hero>div:first-child{animation-delay:.15s}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+}
